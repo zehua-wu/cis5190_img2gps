@@ -1,0 +1,12 @@
+pillow
+pillow-heif
+git-lfs
+torch
+torchvision
+tqdm
+matplotlib
+pandas
+numpy < 2.0
+transformers
+scikit-learn
+geopy
