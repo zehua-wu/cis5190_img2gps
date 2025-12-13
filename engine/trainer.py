@@ -43,7 +43,7 @@ def train_one_epoch(model,
         optimizer.zero_grad()
         
         # 3. forward pass
-        # 注意：Hugging Face 模型输出是对象，需要取 .logits
+        # Hugging Face provides .logits
         outputs = model(images)
         if hasattr(outputs, 'logits'):
             preds = outputs.logits

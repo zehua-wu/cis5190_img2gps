@@ -20,7 +20,7 @@ def main(tranfer_learning=None):
     BATCH_SIZE = 32
     LR = 0.001
     NUM_EPOCHS = 40
-    MODEL_NAME = "microsoft/resnet-18"    
+    # MODEL_NAME = "microsoft/resnet-18"    
     DATASET_ROOT = "./data/zh_images" # jpg formatted images
     CSV_FILE = "./data/zh_metadata.csv" # corresponding csv file for lat/on
     
@@ -60,7 +60,9 @@ def main(tranfer_learning=None):
     val_loader = make_loader(test_df, BATCH_SIZE, 'val', stats, root_dir=DATASET_ROOT)
 
     # step5: model init
-    model = CustomResNetModel(model_name=MODEL_NAME, num_classes=2).to(DEVICE)
+    # model = CustomResNetModel(model_name=MODEL_NAME, num_classes=2).to(DEVICE)
+    model = CustomResNetModel(num_outputs=2, pretrained=True).to(DEVICE)
+
 
 
     if tranfer_learning:

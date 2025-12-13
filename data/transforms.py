@@ -59,7 +59,7 @@ def get_transforms(split='train'):
             transforms.ToTensor(),
             transforms.Normalize(mean, std)
         ])
-    else: # val / test / inference
+    else: # test
         return transforms.Compose([
             transforms.Resize(256),
             transforms.CenterCrop(224),
