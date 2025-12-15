@@ -20,7 +20,7 @@ def main(tranfer_learning=None):
     BATCH_SIZE = 32
     LR = 0.001
     NUM_EPOCHS = 40
-    MODEL_NAME = "microsoft/resnet-18"    
+    # MODEL_NAME = "microsoft/resnet-18"    
     DATASET_ROOT = "./data/zh_images" # jpg formatted images
     CSV_FILE = "./data/zh_metadata.csv" # corresponding csv file for lat/on
     
@@ -54,20 +54,27 @@ def main(tranfer_learning=None):
         'lon_mean': lons.mean(),
         'lon_std': lons.std()
     }
+    print(stats) 
 
     # step4:  build-up DataLoader 
     train_loader = make_loader(train_df, BATCH_SIZE, 'train', stats, root_dir=DATASET_ROOT)
     val_loader = make_loader(test_df, BATCH_SIZE, 'val', stats, root_dir=DATASET_ROOT)
 
     # step5: model init
-    model = CustomResNetModel(model_name=MODEL_NAME, num_classes=2).to(DEVICE)
+    model = CustomResNetModel(num_outputs=2, pretrained=True).to(DEVICE)
 
 
+    # if tranfer_learning:
+    #     print("Using Transfer Learning: Freeze Backbone Layers")
+    #     for param in model.parameters():
+    #         param.requires_grad = False
+    #     for param in model.resnet.classifier.parameters():
+    #         param.requires_grad = True
     if tranfer_learning:
         print("Using Transfer Learning: Freeze Backbone Layers")
-        for param in model.parameters():
+        for param in model.resnet.parameters():
             param.requires_grad = False
-        for param in model.resnet.classifier.parameters():
+        for param in model.resnet.fc.parameters():
             param.requires_grad = True
     
     

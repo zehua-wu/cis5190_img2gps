@@ -49,8 +49,8 @@ def process_dataset(source_folder, output_root):
     
     # images -> data/zh_images 下
     # CSV -> data/zh_metadata.csv
-    images_out_dir = os.path.join(output_root, "zh_images")
-    csv_path = os.path.join(output_root, "zh_metadata.csv")
+    images_out_dir = os.path.join(output_root, "images")
+    csv_path = os.path.join(output_root, "gt_gps_coords.csv")
     
     if not os.path.exists(images_out_dir):
         os.makedirs(images_out_dir)
@@ -107,9 +107,9 @@ def process_dataset(source_folder, output_root):
     print(f"Metadata location: {csv_path}")
 
 
-INPUT_FOLDER = "./data/zh_img_raw" 
+INPUT_FOLDER = "/home/ubuntu/projects/data/newpic" 
 
-OUTPUT_DATASET_FOLDER = "./data"
+OUTPUT_DATASET_FOLDER = "/home/ubuntu/projects/data/img_dataset"
 
 
 if __name__ == "__main__":

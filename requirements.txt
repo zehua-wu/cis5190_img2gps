@@ -1,12 +1,17 @@
-pillow
-pillow-heif
-git-lfs
+# --- PyTorch CUDA wheels (g5 / NVIDIA GPU) ---
+--index-url https://download.pytorch.org/whl/cu121
+--extra-index-url https://pypi.org/simple
+
 torch
 torchvision
+
+# --- core deps ---
+numpy<2.0
+pandas
+scikit-learn
 tqdm
 matplotlib
-pandas
-numpy < 2.0
-transformers
-scikit-learn
 geopy
+pillow
+pillow-heif
+opencv-python-headless
